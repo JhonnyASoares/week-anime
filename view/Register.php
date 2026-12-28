@@ -6,9 +6,9 @@ $streamingPlatforms = streamingFullData();
 <head>
     <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
     <title>Week Anime</title>
-    <link rel="stylesheet" type="text/css" href="/view/css/register.css">
-    <link rel="stylesheet" type="text/css" href="/view/css/toast.css">
-    <link rel="shortcut icon" href="/ram.ico">
+    <link rel="stylesheet" type="text/css" href="view/css/register.css">
+    <link rel="stylesheet" type="text/css" href="view/css/toast.css">
+    <link rel="shortcut icon" href="ram.ico">
     <link rel="icon" href="/ram.ico">
     <link href="https://fonts.googleapis.com/css2?family=Quintessential&display=swap" rel="stylesheet">
 
@@ -135,6 +135,6 @@ $streamingPlatforms = streamingFullData();
         </div>
     </div>
 </div>
-<script src="/view/js/toast.js"></script>
-<script src="/view/js/register.js"></script>
+<script src="view/js/toast.js"></script>
+<script src="view/js/register.js"></script>
 </body>

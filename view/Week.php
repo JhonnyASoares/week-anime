@@ -10,10 +10,10 @@ $stream = streamingData();
 <head>
     <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
     <title>Week Anime</title>
-    <link rel="stylesheet" type="text/css" href="/view/css/week.css">
+    <link rel="stylesheet" type="text/css" href="view/css/week.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="shortcut icon" href="/rem.ico">
-    <link rel="icon" href="/rem.ico">
+    <link rel="icon" href="rem.ico">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -73,5 +73,5 @@ $stream = streamingData();
         </div>
     <?php } ?>
 </div>
-<script src="/view/js/week.js"></script>
+<script src="view/js/week.js"></script>
 </body>

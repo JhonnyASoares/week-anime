@@ -1,5 +1,5 @@
 <?php
-require_once 'Connection.php';
+require_once __DIR__ . '/Connection.php';
 
 function addAnime($name, $day, $link, $image_url, $time)
 { 
@@ -69,4 +69,43 @@ function deleteAllAnimes()
 {
     $stmt = connection()->prepare("DELETE FROM anime");
     $stmt->execute();
+}
+
+function replaceAllAnimes(array $animes)
+{
+    if ($animes === []) {
+        throw new InvalidArgumentException('A lista de animes não pode estar vazia.');
+    }
+
+    $pdo = connection();
+    $pdo->beginTransaction();
+
+    try {
+        $pdo->exec("DELETE FROM stream_week_link");
+        $pdo->exec("DELETE FROM anime");
+
+        $stmt = $pdo->prepare(
+            "INSERT INTO anime (name, day, link, image_url, time, alternative_title, start_date)
+             VALUES (:name, :day, :link, :image_url, :time, :alternative_title, :start_date)"
+        );
+
+        foreach ($animes as $anime) {
+            $stmt->execute([
+                ':name' => $anime['name'],
+                ':day' => $anime['day'],
+                ':link' => $anime['link'],
+                ':image_url' => $anime['image_url'],
+                ':time' => $anime['time'],
+                ':alternative_title' => $anime['alternative_title'],
+                ':start_date' => $anime['start_date'],
+            ]);
+        }
+
+        $pdo->commit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $e;
+    }
 }

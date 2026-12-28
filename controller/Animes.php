@@ -20,10 +20,15 @@ function weekData()
     foreach ($animes as $anime) {
         $day = $anime['day'];
         if (isset($weekData[$day])) {
+            $link = (string) $anime['link'];
+            if (preg_match('/^\d+$/', $link)) {
+                $link = 'https://myanimelist.net/anime/' . $link;
+            }
+
             $weekData[$day][] = [
                 'name' => $anime['name'],
                 'image' => $anime['image_url'],
-                'link' => $anime['link'],
+                'link' => $link,
                 'time' => $anime['time'] ? substr($anime['time'], 0, 5) : '', // Format time to HH:MM if available
                 'streaming' => getAnimeStreamingLinks($anime['id']) // You can add streaming platforms here if needed
             ];

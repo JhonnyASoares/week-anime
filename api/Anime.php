@@ -1,11 +1,17 @@
 <?php 
-require_once '../model/Anime.php';
+require_once __DIR__ . '/../model/Anime.php';
+require_once __DIR__ . '/../model/MyAnimeList.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
 if (isset($_GET['animes'])) {
     $animes = getAnimes();
     echo json_encode($animes);
+    exit;
+}
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['action'] ?? '') === 'import_season') {
+    importSeasonFromMyAnimeList();
     exit;
 }
 
@@ -84,5 +90,66 @@ function getAnimes()
             "message" => "Erro ao buscar os animes: " . $e->getMessage()
         ]);
         exit;
+    }
+}
+
+function importSeasonFromMyAnimeList()
+{
+    $yearValue = $_POST['year'] ?? null;
+    $year = is_string($yearValue)
+        ? filter_var($yearValue, FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 1917, 'max_range' => 2100],
+        ])
+        : false;
+    $season = $_POST['season'] ?? null;
+
+    if ($year === false || !is_string($season) || !in_array($season, ['summer', 'fall', 'winter', 'spring'], true)) {
+        http_response_code(400);
+        echo json_encode([
+            'success' => false,
+            'message' => 'Selecione um ano e uma temporada válidos.',
+        ]);
+        return;
+    }
+
+    try {
+        $clientId = getMalClientId();
+        $malAnimes = fetchMyAnimeListSeason($year, $season, $clientId);
+        if ($malAnimes === []) {
+            throw new RuntimeException('O MAL não retornou animes; a lista atual foi preservada.');
+        }
+
+        $animes = [];
+        foreach ($malAnimes as $malAnime) {
+            $anime = normalizeMyAnimeListAnime($malAnime);
+            if ($anime !== null) {
+                $animes[] = $anime;
+            }
+        }
+
+        if ($animes === []) {
+            throw new RuntimeException('Nenhum anime retornado pelo MAL tinha dados suficientes; a lista atual foi preservada.');
+        }
+
+        replaceAllAnimes($animes);
+        $skipped = count($malAnimes) - count($animes);
+        $message = count($animes) . ' animes importados.';
+        if ($skipped > 0) {
+            $message .= ' ' . $skipped . ' registros foram ignorados por não serem TV/ONA ou por falta de dados necessários.';
+        }
+
+        echo json_encode([
+            'success' => true,
+            'message' => $message,
+            'imported' => count($animes),
+            'skipped' => $skipped,
+        ], JSON_UNESCAPED_UNICODE);
+    } catch (Throwable $e) {
+        error_log('Falha ao importar temporada do MAL: ' . $e->getMessage());
+        http_response_code(500);
+        echo json_encode([
+            'success' => false,
+            'message' => 'Não foi possível importar a temporada: ' . $e->getMessage(),
+        ], JSON_UNESCAPED_UNICODE);
     }
 }

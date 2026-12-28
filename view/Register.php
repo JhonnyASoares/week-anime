@@ -21,6 +21,47 @@ $streamingPlatforms = streamingFullData();
 </div>
 
 <body>
+<div class="container">
+    <div class="form-card">
+        <details class="season-import">
+            <summary>Importar temporada do MyAnimeList</summary>
+            <form id="season-import-form">
+                <div class="form-group">
+                    <label for="season-year">Ano</label>
+                    <select id="season-year" name="year" required>
+                        <?php
+                        $currentYear = (int) date('Y');
+                        for ($year = $currentYear - 5; $year <= $currentYear + 5; $year++) {
+                            $selected = $year === $currentYear ? 'selected' : '';
+                            echo '<option value="' . $year . '" ' . $selected . '>' . $year . '</option>';
+                        }
+                        ?>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="season-name">Temporada</label>
+                    <select id="season-name" name="season" required>
+                        <?php
+                        $currentMonth = (int) date('n');
+                        $currentSeason = $currentMonth <= 3
+                            ? 'winter'
+                            : ($currentMonth <= 6 ? 'spring' : ($currentMonth <= 9 ? 'summer' : 'fall'));
+                        foreach (['summer', 'fall', 'winter', 'spring'] as $season) {
+                            $selected = $season === $currentSeason ? 'selected' : '';
+                            echo '<option value="' . $season . '" ' . $selected . '>' . ucfirst($season) . '</option>';
+                        }
+                        ?>
+                    </select>
+                </div>
+
+                <button type="submit" id="import-season-button">Importar temporada</button>
+                <p id="import-season-status" role="status" aria-live="polite"></p>
+            </form>
+        </details>
+    </div>
+</div>
+
 <!-- Formulário para adicionar um anime à lista -->
 <div class="container">
     <div class="form-card">

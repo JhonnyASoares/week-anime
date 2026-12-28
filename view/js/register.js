@@ -3,9 +3,54 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 const form = document.getElementById("form-anime");
+const seasonImportForm = document.getElementById("season-import-form");
 const animeList = document.getElementById("anime-list");
+const importSeasonButton = document.getElementById("import-season-button");
+const importSeasonStatus = document.getElementById("import-season-status");
 var selectedAnimeId = null;
 var animeData = [];
+
+seasonImportForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  const year = seasonImportForm.elements.year.value;
+  const season = seasonImportForm.elements.season.value;
+  const confirmed = window.confirm(
+    `Importar ${season} de ${year}? Isso substituirá todos os animes cadastrados e removerá suas associações com plataformas de streaming.`,
+  );
+  if (!confirmed) {
+    return;
+  }
+
+  importSeasonButton.disabled = true;
+  importSeasonStatus.textContent = "Buscando dados no MyAnimeList...";
+
+  try {
+    const formData = new FormData(seasonImportForm);
+    formData.append("action", "import_season");
+    const response = await fetch("api/Anime.php", {
+      method: "POST",
+      body: formData,
+    });
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Não foi possível importar a temporada.");
+    }
+
+    importSeasonStatus.textContent = result.message;
+    showToast(result.message, "success");
+    clearForm();
+    getAnimes();
+  } catch (error) {
+    console.error("Erro ao importar temporada:", error);
+    const message = error.message || "Não foi possível conectar com a API.";
+    importSeasonStatus.textContent = message;
+    showToast(message, "error");
+  } finally {
+    importSeasonButton.disabled = false;
+  }
+});
 
 form.addEventListener("submit", async function (event) {
   event.preventDefault();
@@ -21,7 +66,7 @@ form.addEventListener("submit", async function (event) {
   }
 
   try {
-    const requisicao = await fetch("/api/Anime.php", {
+    const requisicao = await fetch("api/Anime.php", {
       method: "POST",
       body: formData,
     });
@@ -43,7 +88,7 @@ form.addEventListener("submit", async function (event) {
 });
 
 function getAnimes() {
-  fetch("/api/Anime.php?animes=true")
+  fetch("api/Anime.php?animes=true")
     .then((response) => response.json())
     .then((data) => {
       animeData = data;
@@ -108,7 +153,9 @@ function updateFormWithAnimeData(anime) {
   updateDisplayText();
   form.elements["name"].value = anime.name;
   form.elements["day"].value = anime.day;
-  form.elements["link"].value = anime.link;
+  form.elements["link"].value = /^\d+$/.test(anime.link)
+    ? `https://myanimelist.net/anime/${anime.link}`
+    : anime.link;
   form.elements["image_url"].value = anime.image_url;
   form.elements["time"].value = anime.time;
 

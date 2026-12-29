@@ -26,6 +26,9 @@ function weekData()
             }
 
             $weekData[$day][] = [
+                'visibility_id' => preg_match('/^\d+$/', (string) $anime['link'])
+                    ? 'mal-' . $anime['link']
+                    : 'anime-' . $anime['id'],
                 'name' => $anime['name'],
                 'image' => $anime['image_url'],
                 'link' => $link,

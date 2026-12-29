@@ -163,6 +163,7 @@ body {
         text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
       }
     }
+
     .streaming-icons {
       background-color: rgba(0, 0, 0, 0.7);
       border-bottom-left-radius: 10px;
@@ -195,5 +196,149 @@ body {
 
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
     }
+  }
+}
+
+.anime-settings-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1101;
+
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 10px;
+
+  background: transparent;
+  border: none;
+  /* border: 1px solid #414756;
+      border-radius: 50%;
+      color: #f1f1f1;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); */
+  cursor: pointer;
+}
+
+.anime-settings-toggle:hover {
+  background: #292d3a;
+}
+
+.anime-settings-toggle img {
+  width: 24px;
+  height: 24px;
+}
+
+.anime-visibility-panel {
+  position: fixed;
+  top: 76px;
+  right: 16px;
+  z-index: 1100;
+
+  width: min(360px, calc(100vw - 32px));
+  max-height: calc(100vh - 92px);
+  overflow-y: auto;
+  padding: 18px;
+
+  border: 1px solid #303542;
+  border-radius: 12px;
+  background: #181b24;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55);
+}
+
+.anime-visibility-panel[hidden] {
+  display: none;
+}
+
+.anime-visibility-panel h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.anime-visibility-panel > p {
+  margin: 0 0 12px;
+  color: #aeb3c0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+}
+
+.anime-visibility-panel .visibility-status {
+  color: #c7baff;
+}
+
+.visibility-day + .visibility-day {
+  margin-top: 14px;
+}
+
+.visibility-day h3 {
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid #303542;
+  font-size: 18px;
+}
+
+.visibility-anime {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  border-bottom: 1px solid rgba(48, 53, 66, 0.65);
+}
+
+.visibility-anime-image {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.visibility-anime-name {
+  flex: 1;
+  overflow: hidden;
+  color: #e4e6ec;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visibility-toggle {
+  display: grid;
+  flex: 0 0 36px;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 8px;
+
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #f1f1f1;
+  cursor: pointer;
+}
+
+.visibility-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.visibility-toggle img {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 600px) {
+  .anime-settings-toggle {
+    top: 12px;
+    right: 12px;
+  }
+
+  .anime-visibility-panel {
+    top: 68px;
+    right: 12px;
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 80px);
   }
 }

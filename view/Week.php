@@ -4,6 +4,7 @@ require_once '../controller/Streaming.php';
 
 $animes = weekData();
 $stream = streamingData();
+$seasonKey = getImportedSeasonKey();
 
 ?>
 
@@ -21,7 +22,7 @@ $stream = streamingData();
 <meta http-equiv="Expires" content="0">
 </head>
 
-<body> 
+<body data-season-key="<?= htmlspecialchars($seasonKey, ENT_QUOTES, 'UTF-8') ?>">
 <!-- Irei fazer um site de animes, para listar os animes lançados na semana, cada dia da semana terá uma seção, com os respectivos animes -->
 <div class="container">
     <h1>Animes da Semana</h1>
@@ -47,7 +48,7 @@ $stream = streamingData();
 
             <div class="anime-list" id="<?= $dayId ?>">
                 <?php foreach ($animeList as $anime) { ?>
-                    <a href="<?= $anime['link'] ?>" target="_blank">
+                    <a href="<?= $anime['link'] ?>" target="_blank" data-visibility-id="<?= htmlspecialchars($anime['visibility_id'], ENT_QUOTES, 'UTF-8') ?>" data-image-url="<?= htmlspecialchars($anime['image'], ENT_QUOTES, 'UTF-8') ?>">
                         <div class="anime-card" style="background-image: url(<?= $anime['image'] ?>); --cor1: <?= isset($anime['streaming']) && sizeof($anime['streaming']) > 0 ? $stream[$anime['streaming'][0]]['color'] : '#ffe600' ?>; --cor2: <?= isset($anime['streaming']) && sizeof($anime['streaming']) > 1 ? $stream[$anime['streaming'][1]]['color'] : '#9c33ff' ?>;">
                             <div class="card-overlay">
                                 <div class="anime-time">
@@ -73,5 +74,22 @@ $stream = streamingData();
         </div>
     <?php } ?>
 </div>
+<button
+    class="anime-settings-toggle"
+    id="anime-settings-toggle"
+    type="button"
+    aria-label="Configurações de visibilidade dos animes"
+    aria-controls="anime-visibility-panel"
+    aria-expanded="false"
+    title="Configurações de visibilidade"
+>
+    <img src="view/icons/settings.svg" alt="">
+</button>
+<aside class="anime-visibility-panel" id="anime-visibility-panel" aria-label="Visibilidade dos animes" hidden>
+    <h2>Visibilidade dos animes</h2>
+    <p>Use o olho para ocultar ou mostrar cada anime na lista principal.</p>
+    <p class="visibility-status" id="visibility-status" role="status" aria-live="polite"></p>
+    <div id="anime-visibility-list"></div>
+</aside>
 <script src="view/js/week.js"></script>
 </body>

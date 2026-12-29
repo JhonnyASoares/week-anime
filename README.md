@@ -44,7 +44,9 @@ Aplicação web simples para organizar os animes da temporada por dia da semana.
      image_url TEXT NOT NULL,
      time TIME NULL,
      alternative_title TEXT NULL,
-     start_date DATE NULL
+     start_date DATE NULL,
+     season_year SMALLINT UNSIGNED NULL,
+     season_name VARCHAR(10) NULL
    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
    CREATE TABLE streaming (
@@ -63,14 +65,6 @@ Aplicação web simples para organizar os animes da temporada por dia da semana.
      CONSTRAINT fk_stream_week_link_streaming
        FOREIGN KEY (streaming_id) REFERENCES streaming (id) ON DELETE CASCADE
    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-   ```
-
-   Se o banco já existir, adicione as colunas usadas pela importação:
-
-   ```sql
-   ALTER TABLE anime
-     ADD COLUMN alternative_title TEXT NULL,
-     ADD COLUMN start_date DATE NULL;
    ```
 
 3. Cadastre as plataformas que estarão disponíveis no formulário. `image_url` deve apontar para o ícone da plataforma e `color` deve conter a cor hexadecimal sem `#`:

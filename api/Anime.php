@@ -131,7 +131,7 @@ function importSeasonFromMyAnimeList()
             throw new RuntimeException('Nenhum anime retornado pelo MAL tinha dados suficientes; a lista atual foi preservada.');
         }
 
-        replaceAllAnimes($animes);
+        replaceAllAnimes($animes, $year, $season);
         $skipped = count($malAnimes) - count($animes);
         $message = count($animes) . ' animes importados.';
         if ($skipped > 0) {

@@ -65,13 +65,28 @@ function getAllAnimes()
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+function getImportedSeasonKey()
+{
+    $stmt = connection()->query(
+        "SELECT season_year, season_name
+         FROM anime
+         WHERE season_year IS NOT NULL AND season_name IS NOT NULL
+         LIMIT 1"
+    );
+    $season = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    return $season === false
+        ? 'manual'
+        : $season['season_year'] . '-' . $season['season_name'];
+}
+
 function deleteAllAnimes()
 {
     $stmt = connection()->prepare("DELETE FROM anime");
     $stmt->execute();
 }
 
-function replaceAllAnimes(array $animes)
+function replaceAllAnimes(array $animes, $seasonYear, $seasonName)
 {
     if ($animes === []) {
         throw new InvalidArgumentException('A lista de animes não pode estar vazia.');
@@ -85,8 +100,8 @@ function replaceAllAnimes(array $animes)
         $pdo->exec("DELETE FROM anime");
 
         $stmt = $pdo->prepare(
-            "INSERT INTO anime (name, day, link, image_url, time, alternative_title, start_date)
-             VALUES (:name, :day, :link, :image_url, :time, :alternative_title, :start_date)"
+            "INSERT INTO anime (name, day, link, image_url, time, alternative_title, start_date, season_year, season_name)
+             VALUES (:name, :day, :link, :image_url, :time, :alternative_title, :start_date, :season_year, :season_name)"
         );
 
         foreach ($animes as $anime) {
@@ -98,6 +113,8 @@ function replaceAllAnimes(array $animes)
                 ':time' => $anime['time'],
                 ':alternative_title' => $anime['alternative_title'],
                 ':start_date' => $anime['start_date'],
+                ':season_year' => $seasonYear,
+                ':season_name' => $seasonName,
             ]);
         }
 

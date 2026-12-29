@@ -79,7 +79,8 @@ function saveVisibilitySettings(nextHiddenIds) {
   }
 
   hiddenAnimeIds = nextHiddenIds;
-  visibilityStatus.textContent = `Preferências salvas em ${new Date(savedAt).toLocaleString()}.`;
+  visibilityStatus.textContent =
+    "Preferências são salvas em localmente em seu navegador.";
   return true;
 }
 
